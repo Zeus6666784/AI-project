@@ -1,6 +1,15 @@
-# Sentinel — Prompt Injection Firewall
+# Sentinel · Prompt Injection Firewall
 
-A lightweight, rule-based defensive service for inspecting prompts and untrusted context for common prompt-injection patterns. It combines provenance mapping, Unicode/encoding normalization, rule-based detection, weighted policy scoring, nonce-fence checks, response egress scanning, and decision audit events.
+![FastAPI](https://img.shields.io/badge/FastAPI-176B6D?style=flat-square) ![Rule-based detection](https://img.shields.io/badge/Rule--based%20detection-67518A?style=flat-square)
+
+Inspect prompts, retrieved context, and tool output before passing them to a model. A separate response scanner checks outgoing text for configured canaries and URLs outside allowed hosts.
+
+| Boundary | Endpoint | What it checks |
+| --- | --- | --- |
+| Inbound | `POST /analyze` | Prompt and context against detection rules, with risk scoring by source |
+| Outbound | `POST /response-scan` | Configured canaries and URL host policy |
+
+**Explore** · [Run locally](#run-locally-powershell) · [Run tests](#run-tests-and-demo) · [API contract](#api-contract) · [Limitations](#limitations)
 
 > **Security note:** This is a defense-in-depth prototype, not a guarantee that an LLM or agent is safe. Pattern matching can miss novel attacks and flag benign text. Keep authorization, tool permissions, secret handling, and network egress controls outside the model and independently enforced. Validate against your own threat model before production use.
 
